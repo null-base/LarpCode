@@ -122,6 +122,9 @@ jobs:
       - name: Build desktop app
         run: bun run --cwd packages/desktop build
 
+      - name: Select Xcode 26 (macOS)
+        if: runner.os == 'macOS'
+        run: ls -d /Applications/Xcode*.app; XCODE=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1); if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE/Contents/Developer"; fi; xcodebuild -version; xcrun actool --version
       - name: Package desktop app (unsigned)
         run: bun run --cwd packages/desktop pack
 
